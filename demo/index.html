@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c101d">
+<meta name="description" content="Try five synthetic disclosure decisions in GlassHouse. Compare what an advertiser can learn before and after privacy checks.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>GlassHouse · Interactive privacy lab</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="lab.css">
+<script defer src="engine.js"></script><script defer src="audit.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#experiment">Skip to experiment</a>
+<header><div class="wrap top">
+  <a class="brand" href="./index.html" aria-label="GlassHouse home"><img src="mark.svg" alt="">GlassHouse</a>
+  <span class="env"><i></i>Synthetic data</span>
+  <nav aria-label="Project">
+    <button id="help" aria-label="How it works"><span data-icon="help"></span><span class="hide-sm">How it works</span></button>
+    <button id="trail"><span data-icon="file"></span>Audit trail <span id="count">0</span></button>
+    <a class="github" href="https://github.com/TAM-DS/glasshouse-" aria-label="GitHub repository" target="_blank" rel="noopener noreferrer"><span data-icon="github"></span></a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div class="eyebrow"><span class="dash"></span>Privacy engineering lab</div>
+    <h1>Can your data keep a <em>secret?</em></h1>
+    <p>Change a request. Switch the controls off and on. See what the recipient learns.</p>
+    <svg class="glass" viewBox="0 0 440 174" aria-hidden="true">
+      <defs>
+        <linearGradient id="pane" x1="0" x2="1" y1="0" y2="0.65">
+          <stop stop-color="#77f6e6" stop-opacity=".45"/><stop offset=".5" stop-color="#7172c0" stop-opacity=".15"/><stop offset="1" stop-color="#b699ff" stop-opacity=".55"/>
+        </linearGradient>
+        <linearGradient id="edge"><stop stop-color="#7eefea"/><stop offset="1" stop-color="#c2a0ff"/></linearGradient>
+        <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#adc3eb" opacity=".3"/></pattern>
+        <g id="panel"><path d="M113 54 226 9Q231 7 236 9L349 54Q356 57 349 60L236 105Q231 107 226 105L113 60Q106 57 113 54Z" fill="url(#pane)" stroke="url(#edge)"/>
+        <path d="M110 57v4q0 2 5 4l111 44q5 2 10 0l111-44q5-2 5-4v-4" fill="none" stroke="url(#edge)" opacity=".6"/></g>
+      </defs>
+      <rect width="440" height="174" fill="url(#dots)"/>
+      <g fill="none" stroke="#aefdeb" stroke-width=".8" opacity=".55" stroke-dasharray="4 5">
+        <path d="M0 136 231 44 440 127 M30 14 231 94 416 20 M25 106 231 24 421 100 M70 42 231 106 390 42"/>
+      </g>
+      <use href="#panel" y="55" opacity=".72"/><use href="#panel" y="29" opacity=".85"/><use href="#panel" y="3"/>
+      <g fill="#8df8e9"><circle cx="50" cy="116" r="3"/><circle cx="375" cy="101" r="3"/><circle cx="169" cy="69" r="2.5"/><circle cx="231" cy="60" r="4.5"/></g>
+      <g fill="#cca7ff"><circle cx="90" cy="38" r="2.8"/><circle cx="301" cy="56" r="3"/><circle cx="355" cy="44" r="2.8"/></g>
+    </svg>
+  </div>
+  <div id="scenarios" role="group" aria-label="Choose scenario"></div>
+  <noscript>This interactive lab requires JavaScript. You can also read the examples in the GitHub repository.</noscript>
+  <div class="lab">
+    <section class="card request" id="experiment" aria-labelledby="case-name">
+      <div class="row"><span class="eyebrow" id="case-id"></span><button id="reset" title="Reset this scenario"><span data-icon="reset"></span>Reset</button></div>
+      <h2 id="case-name"></h2><p id="question"></p>
+      <div id="controls"></div>
+      <a id="jump" href="#verdict"><strong id="summary"></strong><span>See why <span data-icon="arrow"></span></span></a>
+      <div id="preview"></div>
+    </section>
+    <section class="card verdict" id="verdict" tabindex="-1" aria-labelledby="decision-label">
+      <div class="row switchbar"><h2 id="decision-label">Privacy controls</h2>
+        <button id="toggle" role="switch" aria-label="Privacy controls" aria-checked="true"><span id="switch-copy">On</span><span class="switch"></span></button>
+      </div>
+      <div class="verdictbody">
+        <div id="outcome" aria-live="polite" aria-atomic="true">
+          <div class="flag"><span id="symbol"></span><div><div class="eyebrow" id="policy-label">Release decision</div><h3 id="decision"></h3></div></div>
+          <p id="reason"></p>
+          <div class="recipient"><span class="eyebrow" id="recipient-label"></span><strong id="output"></strong></div>
+        </div>
+        <div id="rule" class="rule"></div>
+        <div class="actions">
+          <button class="primary" id="alternative"><span id="alt-label"></span><span data-icon="arrow"></span></button>
+          <button id="save" class="secondary"><span data-icon="save"></span>Save audit receipt</button>
+        </div>
+        <p class="note" id="status" role="status"></p>
+      </div>
+    </section>
+  </div>
+  <footer><div><strong>GlassHouse</strong> <span>by Tracy Anne Griffin Manning</span></div><div>Independent simulation · Synthetic data only · <a href="https://tam-ds.github.io/">Portfolio</a></div></footer>
+</main>
+<dialog id="info" aria-labelledby="guide-title">
+  <div class="row"><div class="eyebrow">About this lab</div><button data-close aria-label="Close guide" class="close">×</button></div>
+  <h2 id="guide-title">How it works</h2>
+  <p>You are the internal reviewer. Use the controls to compare the request with what a recipient would receive. Switching protections off simulates an unsafe release. The lab sends no requests or reports to a recipient.</p>
+  <h3>Try the three-report case</h3>
+  <p>On Report overlap, exclude 11 households. With only A on file, both groups pass. Now choose “A + 110-household cut”. That prior report and your new one differ by just one household.</p>
+  <p>Every cut removes households from the end of the same ordered list. The rule requires at least 10 households in each distinct nonempty group the known cuts create. This threshold is illustrative and cannot guarantee anonymity.</p>
+  <h3>Independent experiments</h3>
+  <p>Each adjustment reruns a fixed example. Only the selected release history counts. Saving a receipt records a decision for inspection without publishing a report or changing that history.</p>
+  <h3>Boundaries</h3>
+  <p>All data, permissions and decisions are simulated. This client-side lab has no real users, AI calls or uploads. It cannot enforce access, certify deletion, or model every inference. It represents no company’s internal system.</p>
+  <button class="primary" id="try-history">Try the three-report case <span data-icon="arrow"></span></button>
+</dialog>
+<dialog id="audit-dialog" aria-labelledby="history-title">
+  <div class="row"><div class="eyebrow">Session evidence</div><button data-close aria-label="Close audit trail" class="close">×</button></div>
+  <h2 id="history-title">Audit trail</h2>
+  <p>Each saved decision links to its predecessor with SHA-256. Receipts contain synthetic settings, decisions, timestamps and hashes. Reloading clears this session.</p>
+  <div class="row" id="verify-state"></div>
+  <div id="entries"></div>
+  <div class="downloads">
+    <button id="json" class="primary"><span data-icon="download"></span>Download JSON</button>
+    <button id="markdown" class="secondary"><span data-icon="download"></span>Markdown</button>
+  </div>
+  <p class="note">Retain the final digest independently to detect a rewritten or shortened log. A hash chain alone cannot authenticate the author.</p>
+</dialog>
+</body></html>
